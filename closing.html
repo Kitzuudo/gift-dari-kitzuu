@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Creator - Happy Birthday 🎂</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    background-attachment: fixed;
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+    color: white;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Bintang floating */
+.star {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatStar 8s linear infinite;
+}
+
+@keyframes floatStar {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #FFD166, #FF6B6B);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+    transition: 0.3s;
+    margin: 0 10px;
+}
+
+.nav-link:hover {
+    color: #FFD166 !important;
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    color: #FFD166 !important;
+    border-bottom: 2px solid #FFD166;
+}
+
+/* HERO SECTION */
+.creator-hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.creator-hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFD166, #FF6B6B);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 15px;
+}
+
+.creator-hero .subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* CREATOR CARD */
+.creator-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 40px;
+    padding: 40px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* FOTO TENGAH */
+.photo-frame {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.glow-photo {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid transparent;
+    background: linear-gradient(135deg, #FFD166, #FF6B6B, #FF8E53);
+    background-clip: padding-box;
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.glow-photo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(255, 209, 102, 0.8);
+}
+
+.creator-card h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    text-align: center;
+    color: #FFD166;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* 1 FOTO TENGAH (BUKAN GRID) */
+.single-photo {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.photo-info-single {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 24px;
+    padding: 12px;
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 209, 102, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    max-width: 300px;
+    width: 100%;
+}
+
+.photo-info-single:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #FFD166;
+    box-shadow: 0 15px 30px rgba(255, 209, 102, 0.3);
+}
+
+.photo-info-img-single {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.photo-info-single:hover .photo-info-img-single {
+    transform: scale(1.02);
+}
+
+.photo-info-single h4 {
+    font-size: 1rem;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    color: #FFD166;
+    font-weight: 600;
+}
+
+/* SECTION CARD */
+.section-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    padding: 30px;
+    margin: 30px 0;
+}
+
+.section-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* HAL YANG DISUKAI */
+.likes-list {
+    list-style: none;
+    padding: 0;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.likes-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.likes-list li:last-child {
+    border-bottom: none;
+}
+
+/* 3 LAGU GRID */
+.music-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.music-item {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.music-item:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.music-cover {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 12px;
+}
+
+.music-item h4 {
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+.music-item p {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+.music-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    padding: 6px 12px;
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* 3 FILM GRID */
+.film-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.film-item {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.film-item:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.film-poster {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 12px;
+}
+
+.film-item h4 {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.film-item p {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 25px;
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    margin: 20px 0 50px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 209, 102, 0.3);
+    color: white;
+    transform: translateX(-5px);
+}
+
+/* MODAL PREVIEW FOTO */
+.photo-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.photo-modal-img {
+    max-width: 80%;
+    max-height: 70%;
+    border-radius: 20px;
+    border: 3px solid #FFD166;
+    box-shadow: 0 0 40px rgba(255, 209, 102, 0.4);
+}
+
+.close-photo-modal {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-photo-modal:hover {
+    color: #FF6B6B;
+    transform: scale(1.1);
+}
+
+.photo-caption {
+    margin-top: 20px;
+    color: white;
+    font-size: 1rem;
+    background: rgba(0,0,0,0.6);
+    padding: 8px 20px;
+    border-radius: 50px;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(17, 24, 39, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .creator-hero h1 { font-size: 2rem; }
+    .creator-card { padding: 25px; }
+    .glow-photo { width: 120px; height: 120px; }
+    .music-grid-3, .film-grid-3 { grid-template-columns: 1fr; gap: 15px; }
+    .navbar-brand { font-size: 1.2rem; }
+    .photo-info-img-single { height: 200px; }
+}
+</style>
+</head>
+<body>
+
+<div id="stars-container"></div>
+
+<!-- MODAL PREVIEW FOTO -->
+<div id="photoModal" class="photo-modal" onclick="closePhotoModal()">
+    <span class="close-photo-modal" onclick="closePhotoModal()">&times;</span>
+    <img class="photo-modal-img" id="modalPhotoImg" src="" alt="">
+    <div class="photo-caption" id="modalPhotoCaption"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="home.html">🎂 Happy Birthday, Nawal</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Her</a></li>
+                <li class="nav-item"><a class="nav-link" href="wishes.html">Birthday Wishes</a></li>
+                <li class="nav-item"><a class="nav-link active" href="closing.html">Creator</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="creator-hero">
+    <h1>✨ About Creator ✨</h1>
+    <p class="subtitle">Orang di balik layar yang bikin website ini dengan sepenuh hati</p>
+</section>
+
+<div class="container" style="position: relative; z-index: 2;">
+    
+    <div class="creator-card">
+        <!-- FOTO PROFIL TENGAH -->
+        <div class="photo-frame">
+            <img src="kitzu.jpeg" alt="Foto Creator" class="glow-photo" id="profilePhoto" style="cursor: pointer;">
+        </div>
+        <h2>Muhammad Faldo Al Rosyid</h2>
+        <div class="tagline">"a.k.a Kitzuu"</div>
+        
+        <!-- 1 FOTO TENGAH (dodo.jpeg) -->
+        <div class="single-photo">
+            <div class="photo-info-single" onclick="openPhotoModal('dodo.jpeg', 'Sosok aseli Kitzu ;v')">
+                <img src="dodo.jpeg" alt="Sosok aseli Kitzu" class="photo-info-img-single" onerror="this.src='https://via.placeholder.com/300x250/1a1a2e/FFD166?text=Kitzu'">
+                <h4>Sosok aseli Kitzu</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- TENTANG CREATOR -->
+    <div class="section-card">
+        <h3>Tentang Creator</h3>
+        <div style="text-align: center; max-width: 700px; margin: 0 auto; line-height: 1.8;">
+            <p>Halo, kenalin gw Faldo. Gw adalah yang ada dibalik pembuatan web ini wkwkw.</p>
+            <p>Website ini sengaja gw buat sebagai hadiah ulang tahun untuk seseorang yang udah nemenin yappingan gw selama 6 tahun terakhir ;v,
+            walau hadiah nya cuma bisa diliat lewat layar. Tujuannya sederhana: bikin dia tersenyum di hari spesialnya :D.</p>
+            <p>Hal-hal yang aku suka: Main game (Kompetitif,Story,Sandbox), Mendengarkan musik, Menggambar, Joging(kalo lagi niat wkwk)
+                , Nonton Film Romance (walaupun genre hidupnya selalu kapan yah..).</p>
+            <p>Maaf ya kalau tampilan web nya biasa aja soalnya buatnya juga cuma 3 hari hehe.</p>
+            <p style="margin-top: 20px; color: #FFD166;">— Faldo (Kitzuu~)</p>
+        </div>
+    </div>
+
+    <!-- LAGU FAVORIT CREATOR -->
+    <div class="section-card">
+        <h3>Lagu Favorit Creator</h3>
+        <div class="music-grid-3">
+            <!-- Lagu 1: One More Time, One More Chance -->
+            <div class="music-item">
+                <img src="https://img.youtube.com/vi/GgDLuuiKVPs/maxresdefault.jpg" alt="One More Time, One More Chance" class="music-cover" onerror="this.src='https://img.youtube.com/vi/GgDLuuiKVPs/hqdefault.jpg'">
+                <h4>One More Time, One More Chance</h4>
+                <p>Masayoshi Yamazaki</p>
+                <a href="https://youtu.be/GgDLuuiKVPs" target="_blank" class="music-btn">🎵 Putar di YouTube</a>
+            </div>
+            <!-- Lagu 2: Best Friend -->
+            <div class="music-item">
+                <img src="https://img.youtube.com/vi/OqBuXQLR4Y8/maxresdefault.jpg" alt="Best Friend" class="music-cover" onerror="this.src='https://img.youtube.com/vi/OqBuXQLR4Y8/hqdefault.jpg'">
+                <h4>Best Friend</h4>
+                <p>Rex Orange County</p>
+                <a href="https://youtu.be/OqBuXQLR4Y8" target="_blank" class="music-btn">🎵 Putar di YouTube</a>
+            </div>
+            <!-- Lagu 3: Pelangi -->
+            <div class="music-item">
+                <img src="https://img.youtube.com/vi/bBjENsfyvFs/maxresdefault.jpg" alt="Pelangi" class="music-cover" onerror="this.src='https://img.youtube.com/vi/bBjENsfyvFs/hqdefault.jpg'">
+                <h4>Pelangi</h4>
+                <p>HIVI!</p>
+                <a href="https://youtu.be/bBjENsfyvFs" target="_blank" class="music-btn">🎵 Putar di YouTube</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILM FAVORIT (3 FILM BERJEJER) -->
+    <div class="section-card">
+        <h3>Film Favorit Creator</h3>
+        <div class="film-grid-3">
+            <div class="film-item">
+                <img src="5cm.jpg" alt="5cm per second" class="film-poster" onerror="this.src='https://via.placeholder.com/200x200/1a1a2e/FFD166?text=5cm+per+second'">
+                <h4>5cm per second live action</h4>
+                <p>2026 | Romance, Drama</p>
+            </div>
+            <div class="film-item">
+                <img src="RELIFE.jpg" alt="Re Life" class="film-poster" onerror="this.src='https://via.placeholder.com/200x200/1a1a2e/FFD166?text=Re+Life'">
+                <h4>Re Life</h4>
+                <p>2016 | Drama, Comedy, Romance</p>
+            </div>
+            <div class="film-item">
+                <img src="500.jpg" alt="500 Days Of Summer" class="film-poster" onerror="this.src='https://via.placeholder.com/200x200/1a1a2e/FFD166?text=500+Days+Of+Summer'">
+                <h4>500 Days Of Summer</h4>
+                <p>2009 | Drama, Romance</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOMBOL KEMBALI -->
+    <div style="text-align: center;">
+        <a href="home.html" class="back-btn"><i class="fas fa-arrow-left"></i> Kembali ke Home</a>
+    </div>
+
+</div>
+
+<footer>Dibuat dengan coding, kopi, dan overthinking 🎂✨</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Efek bintang floating
+    function createStars() {
+        const container = document.getElementById('stars-container');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDuration = Math.random() * 5 + 4 + 's';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            star.style.opacity = Math.random() * 0.6 + 0.2;
+            container.appendChild(star);
+        }
+    }
+    createStars();
+
+    // Modal preview foto
+    const photoModal = document.getElementById('photoModal');
+    const modalPhotoImg = document.getElementById('modalPhotoImg');
+    const modalPhotoCaption = document.getElementById('modalPhotoCaption');
+
+    window.openPhotoModal = function(imgSrc, captionText) {
+        modalPhotoImg.src = imgSrc;
+        modalPhotoCaption.textContent = captionText || "Foto Creator";
+        photoModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    window.closePhotoModal = function() {
+        photoModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // Klik foto profil tengah
+    const profilePhoto = document.getElementById('profilePhoto');
+    if (profilePhoto) {
+        profilePhoto.addEventListener('click', function() {
+            openPhotoModal(this.src, 'Muhammad Faldo Al Rosyid - Creator');
+        });
+    }
+</script>
+
+</body>
+</html>

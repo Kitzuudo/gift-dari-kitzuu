@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Her - Happy Birthday 🎂</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    background-attachment: fixed;
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+    color: white;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Bintang floating */
+.star {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatStar 8s linear infinite;
+}
+
+@keyframes floatStar {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #FFD166, #FF6B6B);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+    transition: 0.3s;
+    margin: 0 10px;
+}
+
+.nav-link:hover {
+    color: #FFD166 !important;
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    color: #FFD166 !important;
+    border-bottom: 2px solid #FFD166;
+}
+
+/* HERO SECTION ABOUT */
+.about-hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.about-hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFD166, #FF6B6B);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 15px;
+}
+
+.about-hero .subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* PROFILE CARD */
+.profile-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 40px;
+    padding: 40px;
+    margin-bottom: 40px;
+    transition: 0.3s;
+}
+
+/* FOTO DENGAN BINGKAI GLOW & GIMMIK */
+.photo-frame {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.glow-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid transparent;
+    background: linear-gradient(135deg, #FFD166, #FF6B6B, #FF8E53);
+    background-clip: padding-box;
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.glow-photo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(255, 209, 102, 0.8);
+}
+
+/* Modal pesan rahasia (gimmik) */
+.modal-custom {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content-custom {
+    background: linear-gradient(135deg, #1e1a3a, #2a1e4a);
+    border-radius: 30px;
+    padding: 30px;
+    max-width: 350px;
+    text-align: center;
+    border: 2px solid #FFD166;
+    animation: bounceIn 0.4s ease;
+}
+
+.modal-content-custom i {
+    font-size: 3rem;
+    color: #FFD166;
+    margin-bottom: 15px;
+}
+
+.modal-content-custom p {
+    font-size: 1.2rem;
+    margin: 15px 0;
+}
+
+.close-modal {
+    background: #FF6B6B;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    background: #FF8E53;
+    transform: scale(1.05);
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    80% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.profile-card h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.profile-card .tagline {
+    text-align: center;
+    color: #FFD166;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* INFO GRID */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.info-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.info-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+}
+
+.info-item i {
+    font-size: 2rem;
+    color: #FFD166;
+    margin-bottom: 12px;
+}
+
+.info-item .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+.info-item .value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* FUN FACTS */
+.fun-facts {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    padding: 30px;
+    margin: 30px 0;
+}
+
+.fun-facts h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.fun-facts h3 i {
+    color: #FFD166;
+    margin-right: 10px;
+}
+
+.fact-list {
+    list-style: none;
+    padding: 0;
+}
+
+.fact-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.fact-list li i {
+    width: 30px;
+    color: #FFD166;
+    font-size: 1.2rem;
+}
+
+.fact-list li span {
+    flex: 1;
+}
+
+/* ============ SECTION BARU ============ */
+
+/* Section style umum */
+.section-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    padding: 30px;
+    margin: 30px 0;
+    transition: 0.3s;
+}
+
+.section-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.section-card h3 i {
+    color: #FFD166;
+    margin-right: 12px;
+}
+
+/* 1. MUSIC SECTION */
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.music-item {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    padding: 15px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.music-item:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.music-cover {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 12px;
+}
+
+.music-item h4 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.music-item p {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-bottom: 12px;
+}
+
+/* 2. BOOKS SECTION */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.book-item {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.book-item:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.book-icon {
+    font-size: 2.5rem;
+    color: #FFD166;
+}
+
+.book-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.book-info p {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin: 0;
+}
+
+/* 3. FOOD & DRINK SECTION */
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.food-item {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.food-item:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.food-item i {
+    font-size: 2.5rem;
+    color: #FFD166;
+    margin-bottom: 12px;
+}
+
+.food-item h4 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.food-item p {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin: 0;
+}
+
+/* MESSAGE FROM ME */
+.message-from-me {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(255, 209, 102, 0.2));
+    border-radius: 30px;
+    padding: 35px;
+    margin: 30px 0;
+    border: 1px solid rgba(255, 209, 102, 0.3);
+    text-align: center;
+}
+
+.message-from-me h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.message-from-me h3 i {
+    color: #FFD166;
+    margin-right: 10px;
+}
+
+.message-from-me p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.message-from-me .signature {
+    margin-top: 20px;
+    font-weight: 500;
+    color: #FFD166;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 25px;
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    margin: 20px 0 50px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 209, 102, 0.3);
+    color: white;
+    transform: translateX(-5px);
+}
+
+/* FOOTER */
+footer {
+    background: rgba(17, 24, 39, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .about-hero h1 {
+        font-size: 2rem;
+    }
+    .profile-card {
+        padding: 25px;
+    }
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    .glow-photo {
+        width: 140px;
+        height: 140px;
+    }
+    .books-grid, .music-grid, .food-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="stars-container"></div>
+
+<!-- Modal untuk gimmik foto diklik -->
+<div id="secretModal" class="modal-custom">
+    <div class="modal-content-custom">
+        <i class="fas fa-envelope-open-heart"></i>
+        <p><strong>💌 Secret message 💌</strong><br>
+        "Lu mau engga wal Kapan Kapan kita ketemuan wal kalo udh ada waktunya ;v."</p>
+        <button class="close-modal" onclick="closeModal()">Tutup ❤️</button>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="home.html">
+            🎂 Happy Birthday, Nawal
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="about.html">About Her</a></li>
+                <li class="nav-item"><a class="nav-link" href="wishes.html">Birthday Wishes</a></li>
+                <li class="nav-item"><a class="nav-link" href="closing.html">Creator</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="about-hero">
+    <h1>✨ About Nawal ✨</h1>
+    <p class="subtitle">Halaman ini berisi tentang hal-hal yang perlu kamu ketahui tentang Nawal</p>
+</section>
+
+<div class="container" style="position: relative; z-index: 2;">
+    
+    <div class="profile-card">
+        <!-- FOTO dengan bingkai glow + gimmik klik -->
+        <div class="photo-frame">
+            <img src="nawal 1.png" alt="Foto Nawal" class="glow-photo" id="photoTrigger" style="cursor: pointer;">
+        </div>
+        <h2>Nawal Azzahra</h2>
+        <div class="tagline">"Manusia Paling Langka (Katanya ;v)" </div>
+        
+        <div class="info-grid">
+            <div class="info-item">
+                <i class="fas fa-cake-candles"></i>
+                <div class="label">B,Day!!!</div>
+                <div class="value">19th 🎂</div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <div class="label">Born</div>
+                <div class="value">15 june 2007 ✨</div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="label">Based in</div>
+                <div class="value">Banjaran Bandung 💫</div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-heart"></i>
+                <div class="label">Likes</div>
+                <div class="value">Mendengarkan Musik, Membaca Novel, Berolahraga, Masak, Menggambar </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fun-facts">
+        <h3><i class="fas fa-lightbulb"></i> Hal-hal yang admin tahu tentang Nawal si manusia langka wkwk</h3>
+        <h5>Notes: Ini cuma dari perspektif admin aja ya ;v (Kitzuu~)</h5> <br>
+        <ul class="fact-list">
+            <li><i class="fas fa-laugh-squint"></i> <span>
+               Fun fact tentang nawal, nawal tuh pinter banget tau dalam menggambar. ku ngikutin dari dia gambar dari zaman covid pas
+                gambar-gambar buatan dia masih karakter anime-anime random sampe sekarang yang dimana
+               di tahun 2026 dia udh bisa gambar realistis. gambar dia juga bagus bagus banget, bahkan waktu pas dia kelas 3 sma, dia bikin ide konsep
+               mural buat dibikin di tembok sekolah nya loh.
+            </span></li> <br>
+            <li><i class="fas fa-headphones-alt"></i> <span>
+                 Oh iya selain dia suka dan jago dalam menggambar
+                Nawal tuh suka banget musik, dia juga jago banget mainin alat musik contohnya kaya gitar dan juga angklung,
+                 ga cuma itu aja nawal juga punya suara yang bagus, jadi jangan heran kalo dia pinter nyanyi. Btw kapan wal nyanyiin lagu buat gw wwkwkwkw ;v
+            </span></li> <br>
+
+            <li><i class="fas fa-comments"></i> <span>
+                 Nawal tuh termasuk tipe pendengar yang baik,
+                 kalau lagi cerita atau ngebahas apapun itu, dia selalu ngedengerin dlu cerita orang yg dia denger baru dia kasih pendapat
+                 bahkan ga jarang juga loh dia ngasih motivasi/semangat buat si pencerita klo semisal si pencerita lagi minta saran ataupun pendapat nya.
+            </span></li> <br>
+
+            <li><i class="fas fa-smile-wink"></i> <span>
+                O iya Nawal Juga tuh pinter masak loh, dulu dia sering bikin banyak masakan enak loh (ku sering liat di sosmed nya ;v). Dia juuga punya banyak kucing
+                dirumahnya yang kutahu cuma joni wkwk, semoga nanti gw juga bisa ketemu si joni ;v
+            </span></li> <br>
+
+            <li> <span>Yang terakhir tuh nawal termasuk orang yg random humornya juga receh, tapi tolong dikurang kurangin ya hujat pemerintahnya hehe</span></li>
+        </ul>
+    </div>
+
+    <!-- ============ SECTION 1: FAVORITE SONGS ============ -->
+    <div class="section-card">
+        <h3><i class="fas fa-headphones-alt"></i> 🎵 Favorite Songs</h3>
+        <div class="music-grid">
+            <!-- Lagu 1 -->
+            <div class="music-item">
+                <img src="https://img.youtube.com/vi/Mx92lTYxrJQ/maxresdefault.jpg" alt="One Of The Girls" class="music-cover" onerror="this.src='https://img.youtube.com/vi/Mx92lTYxrJQ/hqdefault.jpg'">
+                <h4>One Of The Girls</h4>
+                <p>The Weeknd, JENNIE, Lily-Rose Depp</p>
+                <a href="https://youtu.be/Mx92lTYxrJQ" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #FF6B6B, #FF8E53); padding: 10px 20px; border-radius: 50px; color: white; text-decoration: none; font-weight: 600; margin-top: 10px; width: 100%;">
+                    🎵 Putar di YouTube
+                </a>
+            </div>
+            <!-- Lagu 2 -->
+            <div class="music-item">
+                <img src="https://img.youtube.com/vi/vaGf8fmtBr4/maxresdefault.jpg" alt="Priceless" class="music-cover" onerror="this.src='https://img.youtube.com/vi/vaGf8fmtBr4/hqdefault.jpg'">
+                <h4>Priceless</h4>
+                <p>Maroon 5, LISA</p>
+                <a href="https://youtu.be/vaGf8fmtBr4" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #FF6B6B, #FF8E53); padding: 10px 20px; border-radius: 50px; color: white; text-decoration: none; font-weight: 600; margin-top: 10px; width: 100%;">
+                    🎵 Putar di YouTube
+                </a>
+            </div>
+            <!-- Lagu 3 -->
+            <div class="music-item">
+                <img src="https://img.youtube.com/vi/3sur4BmjQt8/maxresdefault.jpg" alt="So Easy (To Fall In Love)" class="music-cover" onerror="this.src='https://img.youtube.com/vi/3sur4BmjQt8/hqdefault.jpg'">
+                <h4>So Easy (To Fall In Love)</h4>
+                <p>Olivia Dean</p>
+                <a href="https://youtu.be/3sur4BmjQt8" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #FF6B6B, #FF8E53); padding: 10px 20px; border-radius: 50px; color: white; text-decoration: none; font-weight: 600; margin-top: 10px; width: 100%;">
+                    🎵 Putar di YouTube
+                </a>
+            </div>
+        </div>
+        <p class="text-center mt-3" style="opacity:0.7; font-size:0.8rem;"><i class="fab fa-youtube"></i> Klik tombol untuk mendengarkan lagu favoritnya di YouTube!</p>
+    </div>
+
+    <!-- ============ SECTION 2: FAVORITE BOOKS / NOVEL ============ -->
+    <div class="section-card">
+        <h3><i class="fas fa-book-open"></i> 📖 Favorite Books / Novel</h3>
+        <div class="books-grid">
+            <div class="book-item">
+                <div class="book-icon"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h4>the secret of lilith</h4>
+                    <p>Penulis: adalah pokoknya orang bandung</p>
+                    <p>✨ "admin ga tau soalnya ga nemu buku novelnya hehe😅"</p>
+                </div>
+            </div>
+            <div class="book-item">
+                <div class="book-icon"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h4>Lust</h4>
+                    <p>Penulis: manismanisha</p>
+                    <p>✨ "Novel Lust karya Manismanisha (penulis Climax dan Affair)
+                         adalah sebuah novel dark romance dengan sentuhan isu keluarga yang sukses mengaduk-aduk emosi pembaca."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ SECTION 3: FAVORITE FOOD & DRINK ============ -->
+    <div class="section-card">
+        <h3><i class="fas fa-utensils"></i> 🍜 Favorite Food & Drink</h3>
+        <div class="food-grid">
+            <div class="food-item">
+                <i class="fas fa-hamburger"></i>
+                <h4>Makanan Favorit</h4>
+                <p>Mie Ayam</p>
+                <p>Telur Goreng</p>
+                <p>Pasti Nasi Putih ;v</p>
+            </div>
+            <div class="food-item">
+                <i class="fas fa-coffee"></i>
+                <h4>Minuman Favorit</h4>
+                <p>Kopi kenangan</p>
+                <p>Air Putih</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="message-from-me">
+        <h3><i class="fas fa-envelope-open-text"></i> Sebuah Catatan Kecil</h3>
+        <p>
+           O iya gw juga mau terimakasih, "Makasih ya udh mau jadi temen gw, udh mau dengerin banyak cerita random juga dari gw wkwkw.
+           nanti udh waktunya gw bakal ke bandung deh, nanti klo gw kebandung ajakin gw jalan jalan yak wkwkwk jadi tour guide pribadi gw ;v"
+        </p>
+        <div class="signature">
+            — Kitzuu~ —
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="home.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Kembali ke Home
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    Dibuat dengan sepenuh hati untuk seseorang yang spesial 🎂✨
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Efek bintang floating
+    function createStars() {
+        const container = document.getElementById('stars-container');
+        const starCount = 80;
+        
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDuration = Math.random() * 5 + 4 + 's';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            star.style.opacity = Math.random() * 0.6 + 0.2;
+            container.appendChild(star);
+        }
+    }
+    
+    createStars();
+
+    // GIMMIK: Klik foto muncul pesan rahasia
+    const photo = document.getElementById('photoTrigger');
+    const modal = document.getElementById('secretModal');
+
+    photo.addEventListener('click', function() {
+        modal.style.display = 'flex';
+    });
+
+    window.closeModal = function() {
+        modal.style.display = 'none';
+    }
+
+    // Klik di luar modal juga bisa nutup
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>

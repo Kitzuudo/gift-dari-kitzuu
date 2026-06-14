@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Wishes - Happy Birthday 🎂</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    background-attachment: fixed;
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+    color: white;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Bintang floating */
+.star {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatStar 8s linear infinite;
+}
+
+@keyframes floatStar {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #FFD166, #FF6B6B);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+    transition: 0.3s;
+    margin: 0 10px;
+}
+
+.nav-link:hover {
+    color: #FFD166 !important;
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    color: #FFD166 !important;
+    border-bottom: 2px solid #FFD166;
+}
+
+/* HERO SECTION WISHES */
+.wishes-hero {
+    text-align: center;
+    padding: 60px 20px 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.wishes-hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFD166, #FF6B6B);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 15px;
+}
+
+.wishes-hero .subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* MAIN CARD WISHES */
+.wishes-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 40px;
+    padding: 40px;
+    margin-bottom: 40px;
+    transition: 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #FFD166;
+    position: absolute;
+    animation: confettiFall 3s linear forwards;
+    z-index: 999;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.wishes-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.wishes-title i {
+    font-size: 3rem;
+    color: #FFD166;
+    margin-bottom: 15px;
+}
+
+.wishes-title h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* Pesan utama - versi santai/sahabatan */
+.main-message {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    padding: 35px;
+    margin: 30px 0;
+    text-align: center;
+    border-left: 5px solid #FFD166;
+    border-right: 5px solid #FF6B6B;
+}
+
+.main-message p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.main-message .signature {
+    font-weight: 600;
+    color: #FFD166;
+    margin-top: 15px;
+}
+
+/* Wish list */
+.wish-list {
+    margin: 30px 0;
+}
+
+.wish-list h3 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.wish-list h3 i {
+    color: #FFD166;
+    margin-right: 10px;
+}
+
+.wish-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.wish-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+}
+
+.wish-item:hover {
+    background: rgba(255, 209, 102, 0.15);
+    transform: translateX(10px);
+}
+
+.wish-item i {
+    font-size: 1.5rem;
+    color: #FFD166;
+    width: 40px;
+    text-align: center;
+}
+
+.wish-item span {
+    flex: 1;
+    font-size: 1rem;
+}
+
+/* Tombol kejutan */
+.surprise-btn {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    border: none;
+    padding: 14px 35px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.surprise-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.5);
+}
+
+/* Modal kejutan - versi friendly */
+.surprise-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.surprise-content {
+    background: linear-gradient(135deg, #1e1a3a, #2a1e4a);
+    border-radius: 40px;
+    padding: 40px;
+    max-width: 450px;
+    text-align: center;
+    border: 2px solid #FFD166;
+    animation: bounceIn 0.5s ease;
+}
+
+.surprise-content i {
+    font-size: 4rem;
+    color: #FFD166;
+    margin-bottom: 20px;
+}
+
+.surprise-content h3 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.surprise-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.close-surprise {
+    background: #FF6B6B;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.close-surprise:hover {
+    background: #FF8E53;
+    transform: scale(1.05);
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    80% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 25px;
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    margin: 20px 0 50px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 209, 102, 0.3);
+    color: white;
+    transform: translateX(-5px);
+}
+
+footer {
+    background: rgba(17, 24, 39, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .wishes-hero h1 {
+        font-size: 2rem;
+    }
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    .wishes-card {
+        padding: 25px;
+    }
+    .main-message p {
+        font-size: 0.95rem;
+    }
+    .wish-item span {
+        font-size: 0.85rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="stars-container"></div>
+
+<!-- Modal Kejutan versi sahabatan -->
+<div id="surpriseModal" class="surprise-modal">
+    <div class="surprise-content">
+        <i class="fas fa-laugh-squint"></i>
+        <h3>🎉 Sorpresaaa! 🎉</h3>
+        <p>
+            "Wih, kamu kepencet tombol ini!<br><br>
+            Selamat ulang tahun yaa, sorry kado yang bisa gw kasih cuma ini hwehe"
+        </p>
+        <button class="close-surprise" onclick="closeSurprise()">Oke siap! 🙌</button>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="home.html">
+            🎂 Happy Birthday, Nawal
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Her</a></li>
+                <li class="nav-item"><a class="nav-link active" href="wishes.html">Birthday Wishes</a></li>
+                <li class="nav-item"><a class="nav-link" href="closing.html">Creator</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="wishes-hero">
+    <h1> 🎂 Birthday Wishes 🎂</h1>
+    <p class="subtitle">Cieee nambah tua nih ye wkwkwkwk ✨</p>
+</section>
+
+<div class="container" style="position: relative; z-index: 2;">
+    
+    <div class="wishes-card">
+        <div class="wishes-title">
+            <i class="fas fa-gift"></i>
+            <h2>Haloo yang lagi ultah! 🎂</h2>
+        </div>
+
+        <!-- Pesan utama - versi temenan, bukan pacaran -->
+        <div class="main-message">
+            <p>
+                "Happy Birthday ya! 🎉<br><br>
+                Selamat nambah tua nawalll wkwkwk.<br>
+                Ga kerasa 6 tahun kita kenalan, lumayan lama juga ternyata. Makasih udah jadi temen online yang seru selama ini.<br><br>
+                Semoga hari harinya dipenuhi kehokian 😄👍"
+            </p>
+            <div class="signature">
+                — Dari Kitzu~ orang yang paling random —
+            </div>
+        </div>
+
+        <!-- Wishlist versi temenan -->
+        <div class="wish-list">
+            <h3><i class="fas fa-star"></i> Semoga kamu...</h3>
+            <div class="wish-items">
+                <div class="wish-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>📚 Lancar terus kerjanya</span>
+                </div>
+                <div class="wish-item">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>💪 Sehat selalu</span>
+                </div>
+                <div class="wish-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>🚀 Sukses terus dalam hal apapun yang kamu jalanin</span>
+                </div>
+                <div class="wish-item">
+                    <i class="fas fa-laugh"></i>
+                    <span>😄 Tetep jadi orang yang asik kayak sekarang</span>
+                </div>
+                <div class="wish-item">
+                    <i class="fas fa-handshake"></i>
+                    <span>🤝 Semoga kita tetep temenan lama-lama (lebih dari ini juga gpp si ;v)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol kejutan -->
+        <button class="surprise-btn" onclick="showSurprise()">
+            <i class="fas fa-envelope-open-text"></i> Klik buat kejutan!
+        </button>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="home.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Kembali ke Home
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    Have a great one! 🎂✨
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function createStars() {
+        const container = document.getElementById('stars-container');
+        const starCount = 80;
+        
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDuration = Math.random() * 5 + 4 + 's';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            star.style.opacity = Math.random() * 0.6 + 0.2;
+            container.appendChild(star);
+        }
+    }
+    
+    createStars();
+
+    function createConfetti() {
+        for (let i = 0; i < 100; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            confetti.style.width = Math.random() * 8 + 4 + 'px';
+            confetti.style.height = Math.random() * 8 + 4 + 'px';
+            confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+            confetti.style.animationDelay = Math.random() * 0.5 + 's';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.remove();
+            }, 3000);
+        }
+    }
+
+    function showSurprise() {
+        const modal = document.getElementById('surpriseModal');
+        modal.style.display = 'flex';
+        createConfetti();
+    }
+    
+    function closeSurprise() {
+        const modal = document.getElementById('surpriseModal');
+        modal.style.display = 'none';
+    }
+    
+    document.getElementById('surpriseModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
